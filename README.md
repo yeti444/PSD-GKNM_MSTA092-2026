@@ -15,3 +15,12 @@ cmake --build --preset debug
 
 Each preset builds into its own directory under `build/`. In-source builds
 are rejected.
+
+## Test
+
+```bash
+ctest --preset debug
+```
+
+GoogleTest is downloaded on the first configure, pinned to v1.15.2 by hash.
+Pass `-DBUILD_TESTING=OFF` to skip the tests and the download.

@@ -30,8 +30,19 @@ if(GIT_FOUND)
 endif()
 configure_file(src/version.hpp.in ${PROJECT_BINARY_DIR}/generated/version.hpp @ONLY)
 
+add_library(matmul_core src/matrix.cpp)
+target_compile_features(matmul_core PUBLIC cxx_std_17)
+target_include_directories(matmul_core PUBLIC src)
+target_link_libraries(matmul_core PRIVATE matmul_warnings)
+
 add_executable(matmul src/main.cpp)
 target_compile_features(matmul PRIVATE cxx_std_17)
-set_target_properties(matmul PROPERTIES CXX_EXTENSIONS OFF)
 target_include_directories(matmul PRIVATE ${PROJECT_BINARY_DIR}/generated)
 target_link_libraries(matmul PRIVATE matmul_warnings)
+
+set_target_properties(matmul_core matmul PROPERTIES CXX_EXTENSIONS OFF)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
