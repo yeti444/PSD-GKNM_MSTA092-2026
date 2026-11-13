@@ -9,7 +9,7 @@ void printUsage(std::ostream& out) {
     out << "Usage: matmul [--help] [--version]\n";
 }
 
-}  // namespace
+}
 
 int main(int argc, char* argv[]) {
     if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
