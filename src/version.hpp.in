@@ -1,0 +1,8 @@
+#pragma once
+
+namespace matmul {
+
+inline constexpr const char* kVersion = "@PROJECT_VERSION@";
+inline constexpr const char* kGitCommit = "@MATMUL_GIT_COMMIT@";
+
+}  // namespace matmul
