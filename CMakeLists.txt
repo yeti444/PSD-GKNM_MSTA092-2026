@@ -1,11 +1,9 @@
 cmake_minimum_required(VERSION 3.15...3.28)
 
-# Refuse to configure inside the source tree; build output belongs in build/.
 if("${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_BINARY_DIR}")
   message(FATAL_ERROR
-    "In-source builds are not allowed. Use a preset, e.g. "
-    "'cmake --preset debug', or 'cmake -S . -B build'. "
-    "Remove CMakeCache.txt and CMakeFiles/ from the source directory first.")
+    "In-source build. Delete CMakeCache.txt and CMakeFiles/, "
+    "then run: cmake --preset debug")
 endif()
 
 project(matmul
@@ -15,14 +13,11 @@ project(matmul
 
 option(MATMUL_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
-# Warning flags live on an interface target so every project target can link
-# it, while third-party code pulled in later stays unaffected.
 add_library(matmul_warnings INTERFACE)
 target_compile_options(matmul_warnings INTERFACE
-  $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic -Wshadow -Wconversion>
+  $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wnon-virtual-dtor -Wold-style-cast>
   $<$<AND:$<BOOL:${MATMUL_WARNINGS_AS_ERRORS}>,$<CXX_COMPILER_ID:GNU,Clang>>:-Werror>)
 
-# Embed the version and the git commit into the binary (matmul --version).
 find_package(Git QUIET)
 set(MATMUL_GIT_COMMIT "unknown")
 if(GIT_FOUND)
