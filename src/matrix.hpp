@@ -17,6 +17,9 @@ public:
     double& operator()(std::size_t r, std::size_t c) { return data_[r * cols_ + c]; }
     double operator()(std::size_t r, std::size_t c) const { return data_[r * cols_ + c]; }
 
+    double* data() { return data_.data(); }
+    const double* data() const { return data_.data(); }
+
     bool operator==(const Matrix& other) const;
 
 private:

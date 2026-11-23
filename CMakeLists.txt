@@ -30,7 +30,7 @@ if(GIT_FOUND)
 endif()
 configure_file(src/version.hpp.in ${PROJECT_BINARY_DIR}/generated/version.hpp @ONLY)
 
-add_library(matmul_core src/matrix.cpp)
+add_library(matmul_core src/matrix.cpp src/multiply.cpp)
 target_compile_features(matmul_core PUBLIC cxx_std_17)
 target_include_directories(matmul_core PUBLIC src)
 target_link_libraries(matmul_core PRIVATE matmul_warnings)

@@ -6,7 +6,7 @@ set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(matmul_tests test_matrix.cpp)
+add_executable(matmul_tests test_matrix.cpp test_multiply.cpp)
 target_link_libraries(matmul_tests PRIVATE matmul_core matmul_warnings GTest::gtest_main)
 
 include(GoogleTest)
