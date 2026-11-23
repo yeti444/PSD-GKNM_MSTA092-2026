@@ -1,20 +1,36 @@
 # PSD-GKNM_MSTA092-2026
 Project for the Production Software Development (GKNM_MSTA092) class
 
-`matmul` multiplies dense matrices (C = A·B) with interchangeable kernels.
+`matmul` is a small command line tool, that multiplies two dense matrices, so C = A*B. It uses the same tricks like my older HPC project, B is transposed first and the sum is kept in a register, just without OpenMP.
 
 ## Build
 
-Requirements: CMake 3.25+, Ninja, a C++17 compiler (GCC or Clang).
+You need CMake 3.25 or newer, Ninja and a C++17 compiler, it works with GCC and also with Clang.
 
 ```bash
-cmake --preset debug          # or: release, relwithdebinfo
+cmake --preset debug
 cmake --build --preset debug
 ./build/debug/matmul --version
 ```
 
-Each preset builds into its own directory under `build/`. In-source builds
-are rejected.
+There is also a release and a relwithdebinfo preset. Every preset builds into its own folder under `build/`, building inside the source folder is not allowed.
+
+## Usage
+
+A matrix file starts with a `rows cols` line, after that the values follow row by row:
+
+```
+$ cat tests/data/a.txt
+2 3
+1 2 3
+4 5 6
+$ ./build/debug/matmul tests/data/a.txt tests/data/b.txt
+2 2
+58 64
+139 154
+```
+
+When the input is wrong, it prints `error: <reason>` and the exit status is 1.
 
 ## Test
 
@@ -22,5 +38,4 @@ are rejected.
 ctest --preset debug
 ```
 
-GoogleTest is downloaded on the first configure, pinned to v1.15.2 by hash.
-Pass `-DBUILD_TESTING=OFF` to skip the tests and the download.
+GoogleTest is downloaded at the first configure, it is pinned to v1.15.2 with a hash, so it is always the same version. If you don't need the tests, use `-DBUILD_TESTING=OFF`, then nothing gets downloaded.

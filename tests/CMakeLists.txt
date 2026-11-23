@@ -11,3 +11,15 @@ target_link_libraries(matmul_tests PRIVATE matmul_core matmul_warnings GTest::gt
 
 include(GoogleTest)
 gtest_discover_tests(matmul_tests)
+
+add_test(NAME cli_gold
+  COMMAND ${CMAKE_COMMAND}
+    -DEXE=$<TARGET_FILE:matmul>
+    -DA=${CMAKE_CURRENT_SOURCE_DIR}/data/a.txt
+    -DB=${CMAKE_CURRENT_SOURCE_DIR}/data/b.txt
+    -DGOLD=${CMAKE_CURRENT_SOURCE_DIR}/data/ab.gold
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_output.cmake)
+
+add_test(NAME cli_rejects_mismatch
+  COMMAND matmul ${CMAKE_CURRENT_SOURCE_DIR}/data/a.txt ${CMAKE_CURRENT_SOURCE_DIR}/data/a.txt)
+set_tests_properties(cli_rejects_mismatch PROPERTIES PASS_REGULAR_EXPRESSION "error: cannot multiply 2x3 by 2x3")

@@ -38,7 +38,7 @@ target_link_libraries(matmul_core PRIVATE matmul_warnings)
 add_executable(matmul src/main.cpp)
 target_compile_features(matmul PRIVATE cxx_std_17)
 target_include_directories(matmul PRIVATE ${PROJECT_BINARY_DIR}/generated)
-target_link_libraries(matmul PRIVATE matmul_warnings)
+target_link_libraries(matmul PRIVATE matmul_core matmul_warnings)
 
 set_target_properties(matmul_core matmul PROPERTIES CXX_EXTENSIONS OFF)
 
