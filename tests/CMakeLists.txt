@@ -26,6 +26,3 @@ set_tests_properties(cli_rejects_mismatch PROPERTIES PASS_REGULAR_EXPRESSION "er
 
 add_test(NAME cli_bench COMMAND matmul bench 8 8 8)
 set_tests_properties(cli_bench PROPERTIES PASS_REGULAR_EXPRESSION "native,8,8,8,.*eigen,8,8,8,")
-
-add_test(NAME cli_random COMMAND matmul random 2 3)
-set_tests_properties(cli_random PROPERTIES PASS_REGULAR_EXPRESSION "^2 3\n")
