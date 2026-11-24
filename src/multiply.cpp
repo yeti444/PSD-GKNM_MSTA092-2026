@@ -6,12 +6,16 @@
 
 namespace matmul {
 
-Matrix multiply(const Matrix& a, const Matrix& b) {
+void checkCompatible(const Matrix& a, const Matrix& b) {
     if (a.cols() != b.rows()) {
         throw std::invalid_argument("cannot multiply " + std::to_string(a.rows()) + "x" +
                                     std::to_string(a.cols()) + " by " + std::to_string(b.rows()) +
                                     "x" + std::to_string(b.cols()));
     }
+}
+
+Matrix multiply(const Matrix& a, const Matrix& b) {
+    checkCompatible(a, b);
 
     const std::size_t m = a.rows();
     const std::size_t k = a.cols();

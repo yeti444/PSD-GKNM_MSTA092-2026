@@ -5,7 +5,11 @@ Project for the Production Software Development (GKNM_MSTA092) class
 
 ## Build
 
-You need CMake 3.25 or newer, Ninja and a C++17 compiler, it works with GCC and also with Clang.
+You need CMake 3.25 or newer, Ninja and a C++17 compiler, it works with GCC and also with Clang. Eigen 3.4 has to be installed before configuring, CMake finds it with `find_package` and stops if it is missing.
+
+```bash
+sudo apt install ninja-build libeigen3-dev
+```
 
 ```bash
 cmake --preset debug
@@ -28,6 +32,12 @@ $ ./build/debug/matmul tests/data/a.txt tests/data/b.txt
 2 2
 58 64
 139 154
+```
+
+By default it uses the own multiplication, with `--backend eigen` the same product is calculated by Eigen instead, the output format is the same:
+
+```
+$ ./build/debug/matmul --backend eigen tests/data/a.txt tests/data/b.txt
 ```
 
 When the input is wrong, it prints `error: <reason>` and the exit status is 1.

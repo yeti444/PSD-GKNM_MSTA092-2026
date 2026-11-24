@@ -1,5 +1,6 @@
 #include "matrix.hpp"
 
+#include <random>
 #include <stdexcept>
 
 namespace matmul {
@@ -24,6 +25,16 @@ Matrix::Matrix(std::initializer_list<std::initializer_list<double>> rows)
 
 bool Matrix::operator==(const Matrix& other) const {
     return rows_ == other.rows_ && cols_ == other.cols_ && data_ == other.data_;
+}
+
+Matrix randomMatrix(std::size_t rows, std::size_t cols, unsigned seed) {
+    std::mt19937 gen(seed);
+    std::uniform_real_distribution<double> dist(-1.0, 1.0);
+    Matrix m(rows, cols);
+    for (std::size_t i = 0; i < rows * cols; ++i) {
+        m.data()[i] = dist(gen);
+    }
+    return m;
 }
 
 }
