@@ -15,7 +15,6 @@ namespace {
 void printUsage(std::ostream& out) {
     out << "Usage: matmul [--backend native|eigen] A.txt B.txt\n"
            "       matmul bench m k n\n"
-           "       matmul random rows cols [seed]\n"
            "       matmul --version\n";
 }
 
@@ -27,30 +26,16 @@ matmul::Matrix load(const std::string& path) {
     return matmul::readMatrix(in);
 }
 
-unsigned long parseNumber(const std::string& s) {
-    if (s.empty() || s.find_first_not_of("0123456789") != std::string::npos) {
-        throw std::invalid_argument("invalid number: " + s);
-    }
-    return std::stoul(s);
-}
-
 std::size_t parseSize(const std::string& s) {
-    const unsigned long value = parseNumber(s);
-    if (value == 0) {
+    if (s.empty() || s.find_first_not_of("0123456789") != std::string::npos || std::stoul(s) == 0) {
         throw std::invalid_argument("invalid size: " + s);
     }
-    return value;
+    return std::stoul(s);
 }
 
 int run(std::vector<std::string> args) {
     if (args.size() == 4 && args[0] == "bench") {
         matmul::runBench(std::cout, parseSize(args[1]), parseSize(args[2]), parseSize(args[3]));
-        return 0;
-    }
-    if ((args.size() == 3 || args.size() == 4) && args[0] == "random") {
-        const auto seed = args.size() == 4 ? static_cast<unsigned>(parseNumber(args[3])) : 1u;
-        matmul::writeMatrix(std::cout,
-                            matmul::randomMatrix(parseSize(args[1]), parseSize(args[2]), seed));
         return 0;
     }
 

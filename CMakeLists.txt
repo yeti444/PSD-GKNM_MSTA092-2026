@@ -7,7 +7,7 @@ if("${CMAKE_SOURCE_DIR}" STREQUAL "${CMAKE_BINARY_DIR}")
 endif()
 
 project(matmul
-  VERSION 0.1.0
+  VERSION 1.0.1
   DESCRIPTION "Dense matrix-matrix multiplication with interchangeable kernels"
   LANGUAGES CXX)
 
