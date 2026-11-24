@@ -42,6 +42,18 @@ $ ./build/debug/matmul --backend eigen tests/data/a.txt tests/data/b.txt
 
 When the input is wrong, it prints `error: <reason>` and the exit status is 1.
 
+## Benchmark
+
+`matmul bench m k n` makes a random m x k and k x n matrix and measures only the multiplication with both backends, the result is CSV. The random numbers have a fixed seed, so every run uses the same matrices. For real numbers use the bench preset, it is a release build with `-march=native` and `-ffast-math`, so the binary is made for this CPU only. Fast math lets the compiler reorder the additions, so the results can differ in the last digits, because of this it is only used in this preset and not in the tests.
+
+```bash
+cmake --preset bench
+cmake --build --preset bench
+./build/bench/matmul bench 1024 1024 1024
+```
+
+`matmul random rows cols` prints a random matrix in the input format, it can be saved to a file. An optional seed can be given as the last argument, without it the seed is always 1.
+
 ## Test
 
 ```bash

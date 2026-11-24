@@ -23,3 +23,9 @@ add_test(NAME cli_gold
 add_test(NAME cli_rejects_mismatch
   COMMAND matmul ${CMAKE_CURRENT_SOURCE_DIR}/data/a.txt ${CMAKE_CURRENT_SOURCE_DIR}/data/a.txt)
 set_tests_properties(cli_rejects_mismatch PROPERTIES PASS_REGULAR_EXPRESSION "error: cannot multiply 2x3 by 2x3")
+
+add_test(NAME cli_bench COMMAND matmul bench 8 8 8)
+set_tests_properties(cli_bench PROPERTIES PASS_REGULAR_EXPRESSION "native,8,8,8,.*eigen,8,8,8,")
+
+add_test(NAME cli_random COMMAND matmul random 2 3)
+set_tests_properties(cli_random PROPERTIES PASS_REGULAR_EXPRESSION "^2 3\n")
