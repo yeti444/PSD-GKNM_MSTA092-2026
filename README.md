@@ -52,8 +52,6 @@ cmake --build --preset bench
 ./build/bench/matmul bench 1024 1024 1024
 ```
 
-`matmul random rows cols` prints a random matrix in the input format, it can be saved to a file. An optional seed can be given as the last argument, without it the seed is always 1.
-
 Results on my laptop with the bench preset, in GFLOP/s:
 
 | Size | own, no fast math | own, fast math | Eigen |
@@ -72,7 +70,7 @@ ctest --preset debug
 
 GoogleTest is downloaded at the first configure, it is pinned to v1.15.2 with a hash, so it is always the same version. If you don't need the tests, use `-DBUILD_TESTING=OFF`, then nothing gets downloaded.
 
-There are three kind of tests. Unit tests check the matrix class, the file reading and the multiplication with a product, that was calculated by hand. The verification test compares the own multiplication to Eigen on random matrices with different shapes. The regression test runs the real program on `tests/data` and the output has to be exactly the same as `ab.gold`, there are also some small tests for the error message, `bench` and `random`.
+There are three kind of tests. Unit tests check the matrix class, the file reading and the multiplication with a product, that was calculated by hand. The verification test compares the own multiplication to Eigen on random matrices with different shapes. The regression test runs the real program on `tests/data` and the output has to be exactly the same as `ab.gold`, there are also some small tests for the error message and for `bench`.
 
 The code is also checked with these tools, all of them run in CI too:
 
