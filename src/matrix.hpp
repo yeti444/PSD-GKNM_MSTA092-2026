@@ -28,4 +28,6 @@ private:
     std::vector<double> data_;
 };
 
+Matrix randomMatrix(std::size_t rows, std::size_t cols, unsigned seed);
+
 }
