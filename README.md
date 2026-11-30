@@ -1,11 +1,11 @@
 # PSD-GKNM_MSTA092-2026
 Project for the Production Software Development (GKNM_MSTA092) class
 
-`matmul` is a small command line tool, that multiplies two dense matrices, so C = A*B. It uses the same tricks like my older HPC project, B is transposed first and the sum is kept in a register, just without OpenMP. Eigen is built in as a second backend to compare with.
+`matmul` is a small command line tool, that multiplies two dense matrices, so C = A*B. B is transposed first and the sum is kept in a register, this way the inner loop reads the memory in order. The multiplication runs on a single thread. Eigen is built in as a second backend, to compare the results and the speed.
 
 ## Build
 
-You need CMake 3.25 or newer, Ninja, a C++17 compiler and Eigen 3.4, CMake finds Eigen with `find_package` and stops if it is missing.
+You need CMake 3.25 or newer, Ninja, a C++17 compiler and Eigen 3.4. CMake finds Eigen with `find_package` and stops with an error if it is missing.
 
 ```bash
 sudo apt install ninja-build libeigen3-dev
@@ -13,7 +13,7 @@ cmake --preset debug
 cmake --build --preset debug
 ```
 
-There are also release, relwithdebinfo, bench, asan and coverage presets, each builds into its own folder under `build/`.
+There are also release, relwithdebinfo, bench, asan and coverage presets. Each one builds into its own folder under `build/`.
 
 ## Usage
 
@@ -31,11 +31,11 @@ $ ./build/debug/matmul tests/data/a.txt tests/data/b.txt
 $ ./build/debug/matmul --backend eigen tests/data/a.txt tests/data/b.txt
 ```
 
-When the input is wrong, it prints `error: <reason>` and the exit status is 1.
+When the input is wrong, the program prints `error: <reason>` and the exit status is 1.
 
 ## Benchmark
 
-`matmul bench m k n` multiplies random matrices with a fixed seed and measures both backends. The bench preset is a release build with `-march=native` and `-ffast-math`, fast math is only used here, because it can change the last digits.
+`matmul bench m k n` multiplies random matrices with a fixed seed and measures both backends. The bench preset is a release build with `-march=native` and `-ffast-math`. Fast math is only used here, because it can change the last digits of the result.
 
 ```bash
 cmake --preset bench && cmake --build --preset bench
@@ -50,7 +50,7 @@ Results on my laptop, in GFLOP/s:
 | 512 | 2.8 | 8.3 | 19 to 33 |
 | 1024 | 2.6 | 9.2 | 35 |
 
-Fast math lets the compiler vectorize the sum, Eigen is still faster because it also splits the matrices into blocks, that fit into the cache.
+Fast math lets the compiler vectorize the sum. Eigen is still faster, because it also splits the matrices into blocks, that fit into the cache.
 
 ## Test
 
@@ -58,11 +58,11 @@ Fast math lets the compiler vectorize the sum, Eigen is still faster because it 
 ctest --preset debug
 ```
 
-Unit tests check the parts on small hand calculated cases, the verification test compares the own multiplication to Eigen on random matrices and the regression test compares the program output to `tests/data/ab.gold`. In CI the tests also run with AddressSanitizer and UBSan, under Valgrind, with cppcheck and with lcov coverage, which was 88.9% of the lines in `src`.
+The unit tests check the parts on small cases that were calculated by hand. The verification test compares the own multiplication with Eigen on random matrices, and the regression test compares the program output with `tests/data/ab.gold`. In CI the tests also run with AddressSanitizer and UBSan, under Valgrind, with cppcheck and with lcov coverage, which was 88.8% of the lines in `src`.
 
 ## Design
 
-The backends use the Strategy pattern, `Multiplier` is a small interface and `makeMultiplier` picks the native or the Eigen one by name. The Eigen backend is an Adapter, it puts a row-major `Eigen::Map` on the own buffer, so nothing is copied. Errors are thrown where they happen and caught once in `main`.
+The backends use the Strategy pattern. `Multiplier` is a small interface and `makeMultiplier` picks the native or the Eigen one by name. The Eigen backend is also an Adapter, it puts a row-major `Eigen::Map` on the own buffer, so nothing is copied. Errors are thrown where they happen and caught once in `main`.
 
 Eigen is needed by the program, so it comes from the system with `find_package`. GoogleTest is only needed for the tests, so it is downloaded with FetchContent and pinned by hash.
 
