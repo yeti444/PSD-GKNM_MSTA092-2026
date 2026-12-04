@@ -7,8 +7,18 @@ Project for the Production Software Development (GKNM_MSTA092) class
 
 You need CMake 3.25 or newer, Ninja, a C++17 compiler and Eigen 3.4. CMake finds Eigen with `find_package` and stops with an error if it is missing.
 
+On Debian or Ubuntu:
+
 ```bash
 sudo apt install ninja-build libeigen3-dev
+cmake --preset debug
+cmake --build --preset debug
+```
+
+On Fedora:
+
+```bash
+sudo dnf install gcc-c++ cmake ninja-build eigen3-devel libasan libubsan
 cmake --preset debug
 cmake --build --preset debug
 ```
