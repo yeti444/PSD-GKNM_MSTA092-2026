@@ -2,7 +2,9 @@
 
 namespace matmul {
 
+/** @brief Project version, taken from CMake. */
 inline constexpr const char* kVersion = "@PROJECT_VERSION@";
+/** @brief Git commit the build was configured from. */
 inline constexpr const char* kGitCommit = "@MATMUL_GIT_COMMIT@";
 
 }
