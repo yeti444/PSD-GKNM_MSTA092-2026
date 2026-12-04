@@ -30,7 +30,10 @@ if(GIT_FOUND)
 endif()
 configure_file(src/version.hpp.in ${PROJECT_BINARY_DIR}/generated/version.hpp @ONLY)
 
-find_package(Eigen3 3.4 REQUIRED NO_MODULE)
+find_package(Eigen3 REQUIRED NO_MODULE)
+if(Eigen3_VERSION VERSION_LESS 3.4)
+  message(FATAL_ERROR "Eigen 3.4 or newer is needed, found ${Eigen3_VERSION}")
+endif()
 
 add_library(matmul_core src/matrix.cpp src/multiply.cpp src/multiplier.cpp src/io.cpp src/bench.cpp)
 target_compile_features(matmul_core PUBLIC cxx_std_17)

@@ -5,7 +5,7 @@ Project for the Production Software Development (GKNM_MSTA092) class
 
 ## Build
 
-You need CMake 3.25 or newer, Ninja, a C++17 compiler and Eigen 3.4. CMake finds Eigen with `find_package` and stops with an error if it is missing.
+You need CMake 3.25 or newer, Ninja, a C++17 compiler and Eigen 3.4 or newer. CMake finds Eigen with `find_package` and stops with an error if it is missing.
 
 On Debian or Ubuntu:
 
@@ -82,5 +82,5 @@ The project is licensed under GPL-3.0, see `LICENSE`.
 
 | Library | Version | License | Used for |
 |---|---|---|---|
-| Eigen | 3.4 | MPL-2.0 | second backend, verification test |
+| Eigen | 3.4 or newer | MPL-2.0 | second backend, verification test |
 | GoogleTest | 1.15.2 | BSD-3-Clause | unit tests |
